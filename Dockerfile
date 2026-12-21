@@ -1,9 +1,12 @@
 FROM --platform=$BUILDPLATFORM golang:1.27-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS builder
 
 WORKDIR /src
-COPY go.mod go.sum ./
-RUN go mod download
-COPY main.go ./
+COPY go.mod go.sum main.go ./
+# Draft only: compare the committed files with freshly generated, verified files.
+RUN cp go.mod /tmp/committed.mod && cp go.sum /tmp/committed.sum && rm go.sum && \
+    printf 'module github.com/nubis-weather/satellite\n\ngo 1.27.0\n\nrequire github.com/stefanprodan/podinfo/v7 v7.1.0\n' > go.mod && \
+    go mod tidy && \
+    (diff -u /tmp/committed.mod go.mod; mod=$?; diff -u /tmp/committed.sum go.sum; sum=$?; test "$mod$sum" = 00)
 
 # The service's own version, reported by /version and --version.
 ARG APP_VERSION=1.1.0
