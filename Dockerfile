@@ -12,7 +12,7 @@ ARG REVISION=unknown
 ARG TARGETOS
 ARG TARGETARCH
 
-RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -mod=readonly -trimpath -ldflags "-s -w \
+RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -trimpath -ldflags "-s -w \
     -X github.com/stefanprodan/podinfo/v7/pkg/version.VERSION=${APP_VERSION} \
     -X github.com/stefanprodan/podinfo/v7/pkg/version.REVISION=${REVISION}" \
     -o /usr/local/bin/app .

@@ -9,7 +9,8 @@ import (
 	"github.com/stefanprodan/podinfo/v7/pkg/app"
 )
 
-// uiMessage is shown by the web UI and returned by the API.
+// uiMessage is shown by the web UI and returned by the API; set it to the
+// repository description.
 const uiMessage = "Nubis satellite service: cloud and imagery data"
 
 func main() {
