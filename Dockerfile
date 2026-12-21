@@ -1,9 +1,9 @@
 FROM --platform=$BUILDPLATFORM golang:1.27-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS builder
 
 WORKDIR /src
-COPY go.mod main.go ./
-# Draft only: use CI to generate the dependency files before committing them.
-RUN go mod tidy && cat go.mod go.sum
+COPY go.mod go.sum ./
+RUN go mod download
+COPY main.go ./
 
 # The service's own version, reported by /version and --version.
 ARG APP_VERSION=1.1.0
